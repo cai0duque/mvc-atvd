@@ -1,0 +1,1 @@
+{"version":3,"file":"PostsController.d.ts","sourceRoot":"","sources":["../../src/Controller/PostsController.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,kBAAkB,EAAE,MAAM,yBAAyB,CAAC;AAG7D,MAAM,CAAC,OAAO,OAAO,eAAgB,SAAQ,kBAAkB;IAChD,OAAO,IAAI,OAAO,CAAC,IAAI,CAAC;CAItC"}
