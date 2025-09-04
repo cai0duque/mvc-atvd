@@ -1,0 +1,1 @@
+{"version":3,"file":"Database.d.ts","sourceRoot":"","sources":["../../src/Model/Database.ts"],"names":[],"mappings":"AACA,OAAO,EAAE,YAAY,EAAE,MAAM,gBAAgB,CAAC;AAE9C,MAAM,CAAC,OAAO,OAAO,QAAQ;IAC3B,OAAc,MAAM,EAAE,YAAY,CAAsB;IACxD,OAAO;WAEa,OAAO,IAAI,OAAO,CAAC,IAAI,CAAC;WAK9B,GAAG;CAGlB"}

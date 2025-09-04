@@ -1,0 +1,59 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+  // gera dentro de src/generated/prisma para casar com teus imports
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../database.sqlite"
+}
+
+model User {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  posts Post[]
+}
+
+model Author {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  posts Post[]
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  slug  String @unique
+  posts Post[]
+}
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  nome  String
+  slug  String @unique
+  posts Post[] @relation("PostsOnTags")
+}
+
+model Post {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  conteudo  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // relações existentes
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onUpdate: Cascade, onDelete: Restrict)
+
+  // novas relações
+  categoryId Int?
+  category   Category? @relation(fields: [categoryId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  authorId Int?
+  author   Author? @relation(fields: [authorId], references: [id], onUpdate: Cascade, onDelete: SetNull)
+
+  // N-N com Tag (tabela de junção implícita do Prisma)
+  tags Tag[] @relation("PostsOnTags")
+}
